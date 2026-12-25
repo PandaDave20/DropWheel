@@ -31,7 +31,7 @@ jobs:
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
           & $iscc /DAppName=DropWheel "/DAppVer=$env:VER" /DAppIdName=DropWheel /DExe=DropWheel.exe "/DSrc=dist\DropWheel" /DIcon=icon.ico /DStartup=1 setup.iss
           if ($LASTEXITCODE) { exit 1 }
-          Start-Process "out\DropWheel-Setup-$env:VER.exe" -ArgumentList '/VERYSILENT','/NORESTART' -Wait; Start-Sleep 10
+          $s = Start-Process "out\DropWheel-Setup-$env:VER.exe" -ArgumentList '/VERYSILENT','/NORESTART' -PassThru; if (-not $s.WaitForExit(240000)) { throw "instalarea nu s-a terminat" }; Start-Sleep 10
           if (-not (Get-Process DropWheel -ErrorAction SilentlyContinue)) { throw 'DropWheel nu rulează' }
       - name: Release
         shell: pwsh
