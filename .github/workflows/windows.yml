@@ -1,0 +1,41 @@
+name: Program Windows
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Versiune
+        shell: pwsh
+        run: |
+          $v = [regex]::Match((Get-Content dropwheel.pyw -Raw), "VERSION, REPO = '([\d.]+)'").Groups[1].Value
+          "VER=$v" >> $env:GITHUB_ENV
+      - name: Test, compilare și installer
+        shell: pwsh
+        run: |
+          pip install -q -r requirements.txt pyinstaller; if ($LASTEXITCODE) { exit 1 }
+          python dropwheel.pyw --selftest; if ($LASTEXITCODE) { exit 1 }
+          pyinstaller --noconfirm --clean --windowed --name DropWheel --icon icon.ico --hidden-import pymupdf --collect-data imageio_ffmpeg --collect-binaries imageio_ffmpeg dropwheel.pyw; if ($LASTEXITCODE) { exit 1 }
+          Copy-Item dropwheel.pyw, NOTICE.txt dist/DropWheel
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
+          & $iscc /DAppName=DropWheel "/DAppVer=$env:VER" /DAppIdName=DropWheel /DExe=DropWheel.exe "/DSrc=dist\DropWheel" /DIcon=icon.ico /DStartup=1 setup.iss
+          if ($LASTEXITCODE) { exit 1 }
+          Start-Process "out\DropWheel-Setup-$env:VER.exe" -ArgumentList '/VERYSILENT','/NORESTART' -Wait; Start-Sleep 10
+          if (-not (Get-Process DropWheel -ErrorAction SilentlyContinue)) { throw 'DropWheel nu rulează' }
+      - name: Release
+        shell: pwsh
+        run: |
+          gh release view "v$env:VER" 2>$null | Out-Null
+          if ($LASTEXITCODE -eq 0) { Write-Host "v$env:VER există deja; mărește versiunea pentru un release nou"; exit 0 }
+          gh release create "v$env:VER" "out\DropWheel-Setup-$env:VER.exe" --title "DropWheel $env:VER" --notes-file NOUTATI.md; exit $LASTEXITCODE

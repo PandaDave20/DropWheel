@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build-tmp/
+out/
+__pycache__/
+*.spec
+*.log
+.env*
+setari.json
+login_salvat.json
+profil_*/
+transcrieri/
+proba.png
