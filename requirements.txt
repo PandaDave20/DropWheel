@@ -1,0 +1,4 @@
+pillow
+pymupdf
+imageio-ffmpeg
+PySide6-Essentials

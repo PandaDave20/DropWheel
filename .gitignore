@@ -1,0 +1,9 @@
+node_modules/
+dist/
+build/
+out/
+__pycache__/
+*.spec
+*.log
+.env*
+screenshot.png

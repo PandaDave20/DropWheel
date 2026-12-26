@@ -1,0 +1,13 @@
+DropWheel
+
+How to use: start dragging a file, press Shift, then drop it on a slice of the wheel.
+The original file is never changed; the result is saved next to it.
+
+Licenses
+DropWheel contains PyMuPDF / MuPDF (GNU AGPL v3) and is therefore distributed under the GNU AGPL v3.
+Its complete source is the file dropwheel.pyw in this folder.
+  License text     LICENSE.txt in this folder, or https://www.gnu.org/licenses/agpl-3.0.html
+  PyMuPDF source   https://github.com/pymupdf/PyMuPDF
+  FFmpeg           GNU GPL v3, a separate program run by DropWheel. Source: https://ffmpeg.org/download.html
+  Qt / PySide6     GNU LGPL v3. Source: https://code.qt.io/cgit/pyside/pyside-setup.git
+  Pillow           MIT-CMU. https://github.com/python-pillow/Pillow
