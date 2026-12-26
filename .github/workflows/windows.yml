@@ -1,4 +1,4 @@
-name: Program Windows
+name: Windows build
 on:
   push:
     branches: [main]
@@ -15,12 +15,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - name: Versiune
+      - name: Version
         shell: pwsh
         run: |
           $v = [regex]::Match((Get-Content dropwheel.pyw -Raw), "VERSION, REPO = '([\d.]+)'").Groups[1].Value
           "VER=$v" >> $env:GITHUB_ENV
-      - name: Test, compilare și installer
+      - name: Test, build and installer
         shell: pwsh
         run: |
           pip install -q -r requirements.txt pyinstaller; if ($LASTEXITCODE) { exit 1 }
@@ -31,11 +31,11 @@ jobs:
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
           & $iscc /DAppName=DropWheel "/DAppVer=$env:VER" /DAppIdName=DropWheel /DExe=DropWheel.exe "/DSrc=dist\DropWheel" /DIcon=icon.ico /DStartup=1 setup.iss
           if ($LASTEXITCODE) { exit 1 }
-          $s = Start-Process "out\DropWheel-Setup-$env:VER.exe" -ArgumentList '/VERYSILENT','/NORESTART' -PassThru; if (-not $s.WaitForExit(240000)) { throw "instalarea nu s-a terminat" }; Start-Sleep 10
-          if (-not (Get-Process DropWheel -ErrorAction SilentlyContinue)) { throw 'DropWheel nu rulează' }
+          $s = Start-Process "out\DropWheel-Setup-$env:VER.exe" -ArgumentList '/VERYSILENT','/NORESTART' -PassThru; if (-not $s.WaitForExit(240000)) { throw "the installer did not finish" }; Start-Sleep 10
+          if (-not (Get-Process DropWheel -ErrorAction SilentlyContinue)) { throw 'DropWheel is not running' }
       - name: Release
         shell: pwsh
         run: |
           gh release view "v$env:VER" 2>$null | Out-Null
-          if ($LASTEXITCODE -eq 0) { Write-Host "v$env:VER există deja; mărește versiunea pentru un release nou"; exit 0 }
-          gh release create "v$env:VER" "out\DropWheel-Setup-$env:VER.exe" --title "DropWheel $env:VER" --notes-file NOUTATI.md; exit $LASTEXITCODE
+          if ($LASTEXITCODE -eq 0) { Write-Host "v$env:VER already exists; raise the version number to make a new release"; exit 0 }
+          gh release create "v$env:VER" "out\DropWheel-Setup-$env:VER.exe" --title "DropWheel $env:VER" --notes-file RELEASE_NOTES.md; exit $LASTEXITCODE

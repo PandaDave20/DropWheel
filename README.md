@@ -1,28 +1,28 @@
 # DropWheel
 
-Tragi un fișier, apeși **Shift** și îi dai drumul pe o felie a roții: se convertește sau se modifică pe loc. Interfața e în engleză.
+Drag a file, press **Shift** and drop it on a slice of the wheel. It is converted or edited right there.
 
-## Ce face
-- **Imagini, video, audio, PDF și ZIP:** conversie în alt format (inelul din interior) și acțiuni rapide (inelul din exterior).
-- Rezultatul se salvează lângă fișierul original. Originalul nu se modifică niciodată.
-- Rulează lângă ceas și pornește odată cu Windows.
+## Features
+- **Images, video, audio, PDF and ZIP:** convert to another format (inner ring) or run a quick action (outer ring).
+- The result is saved next to the original file. The original is never changed.
+- Runs next to the clock and starts with Windows.
 
-## Cum se folosește
-1. Începe să tragi unul sau mai multe fișiere.
-2. Apasă **Shift**. Apare roata.
-3. Dă drumul fișierelor pe felia dorită.
+## How to use it
+1. Start dragging one or more files.
+2. Press **Shift**. The wheel appears.
+3. Drop the files on the slice you want.
 
-## Instalare
-1. Deschide **Releases** (în dreapta paginii) și descarcă `DropWheel-Setup-….exe`.
-2. Pornește fișierul. Dacă Windows arată „Windows protected your PC”, apasă **More info → Run anyway**. Mesajul apare fiindcă programul nu are semnătură digitală plătită.
-3. Urmează pașii și deschide programul din meniul Start.
+## Install
+1. Open **Releases** on the right side of this page and download `DropWheel-Setup-….exe`.
+2. Run the file. If Windows shows "Windows protected your PC", click **More info → Run anyway**. The message appears because the installer has no paid digital signature.
+3. Follow the steps, then open the app from the Start menu.
 
-## Actualizări
-La pornire, programul verifică dacă există o versiune nouă și întreabă: **Actualizează acum** sau **Mai târziu**. Merge numai după ce depozitul este public, pentru că un depozit privat nu poate fi citit fără cont.
+## Updates
+Shortly after it starts, the app checks for a newer version and asks: **Update now** or **Later**. This works only once this repository is public, because a private repository cannot be read without an account.
 
-## Versiune nouă
-1. Mărește versiunea în `dropwheel.pyw` și scrie noutățile în `NOUTATI.md`.
-2. Trimite modificarea pe `main`. GitHub Actions construiește installerul, îl probează și creează singur release-ul.
+## Making a new version
+1. Raise the version number in `dropwheel.pyw` and describe the changes in `RELEASE_NOTES.md`.
+2. Push to `main`. GitHub Actions builds the installer, tests it and creates the release.
 
-## Licență
-DropWheel conține PyMuPDF, deci se distribuie sub **GNU AGPL v3**. Celelalte componente sunt în `NOTICE.txt`.
+## License
+DropWheel contains PyMuPDF, so it is distributed under the **GNU AGPL v3**. The other components are listed in `NOTICE.txt`.

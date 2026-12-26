@@ -309,7 +309,7 @@ def selftest():
 
 
 # ---------- updates ----------
-VERSION, REPO = '1.0.1', 'PandaDave20/dropwheel'
+VERSION, REPO = '1.0.2', 'PandaDave20/DropWheel'
 
 
 def newer(a, b):
